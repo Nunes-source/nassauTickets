@@ -1,3 +1,4 @@
+
 # nassauTickets
 
 Sistema de controle de atendimento por senhas para um Laboratório de Análises Clínicas, desenvolvido em grupo na UNINASSAU (desenvolvimento Web na primeira fase; **Back End Frameworks 2026.2** na segunda).
@@ -7,6 +8,7 @@ Sistema de controle de atendimento por senhas para um Laboratório de Análises 
 ## 🎥 Vídeo de demonstração
 
 > O vídeo de demonstração será anexado nesta seção.
+> https://github.com/user-attachments/assets/b7e258e0-5270-4d6e-8a1c-a47fc046194b
 
 <!--
 COMO ADICIONAR O VÍDEO (depois apague este comentário e a frase acima):
