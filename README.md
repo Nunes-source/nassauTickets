@@ -2,6 +2,25 @@
 
 Sistema de controle de atendimento por senhas para um Laboratório de Análises Clínicas, desenvolvido em grupo na UNINASSAU (desenvolvimento Web na primeira fase; **Back End Frameworks 2026.2** na segunda).
 
+**Equipe RapidTicket** · UNINASSAU · **Projeto concluído**
+
+## 🎥 Vídeo de demonstração
+
+> O vídeo de demonstração será anexado nesta seção.
+
+<!--
+COMO ADICIONAR O VÍDEO (depois apague este comentário e a frase acima):
+
+Opção A: player direto no GitHub (arquivo .mp4, .mov ou .webm; até 10 MB em conta gratuita):
+  1. Clique no lápis (editar) deste README, na branch dev.
+  2. Arraste o arquivo de vídeo para dentro do editor, logo abaixo desta seção.
+  3. O GitHub envia o arquivo e escreve sozinho uma linha https://github.com/user-attachments/assets/...
+     Essa linha, sozinha em uma linha, vira um player na página.
+
+Opção B: YouTube (vídeo "não listado"), para vídeos maiores:
+  [![Vídeo de demonstração](https://img.youtube.com/vi/ID_DO_VIDEO/maxresdefault.jpg)](https://www.youtube.com/watch?v=ID_DO_VIDEO)
+-->
+
 ## Sobre o projeto
 
 O cliente retira a senha em um totem, acompanha a chamada em um painel e é atendido em qualquer guichê disponível. O atendente chama o próximo da fila, inicia e encerra o atendimento, e o gestor acompanha relatórios diários e mensais.
@@ -9,9 +28,10 @@ O cliente retira a senha em um totem, acompanha a chamada em um painel e é aten
 ## Estado atual
 
 - **Primeira fase (concluída):** protótipo de front-end em React, com os dados na memória da página.
-- **Segunda fase (em andamento):** back end em Python/FastAPI com MySQL. A base (autenticação, perfis, cadastros, relatórios, saúde e operação) e o **núcleo da fila** (emissão, alternância, concorrência, estados, painel, descarte e simulador) estão escritos. O **front-end React está integrado à API**: totem, painel e terminal do atendente (login, guichê, chamadas e estados) falam com o back end.
+- **Segunda fase (concluída):** back end em Python/FastAPI com MySQL. A base (autenticação, perfis, cadastros, relatórios, saúde e operação) e o **núcleo da fila** (emissão, alternância, concorrência, estados, painel, descarte e simulador) estão escritos. O **front-end React está integrado à API**: totem, painel e terminal do atendente (login, guichê, chamadas e estados) falam com o back end.
+- **Situação:** projeto **concluído**, pronto para a entrega. As limitações conhecidas estão listadas em [Limitações conhecidas](#limitações-conhecidas).
 
-> Legenda: ✅ implementado **e** testado (testes verdes) · 🚧 implementado, testes escritos, ainda sem execução verde registrada · ⏳ planejado.
+> Legenda: ✅ implementado **e** testado (testes verdes).
 
 ## Regras de atendimento
 
@@ -34,7 +54,7 @@ Regras completas em [`docs/requirements/01-requisitos.md`](docs/requirements/01-
 ### ✅ Primeira fase (front-end)
 Totem (emissão SP/SG/SE), painel com as 5 últimas chamadas, terminal do atendente (guichê 1–3, fila e "Chamar próxima"), integração entre as telas por estado do React, interface responsiva.
 
-### 🚧 Back end — base, segurança e operação (Dev B)
+### ✅ Back end — base, segurança e operação (Dev B)
 - Login com e-mail e senha (hash **argon2id**), token **JWT**, perfis ATENDENTE e GESTOR (o gestor herda o perfil de atendente), `GET /auth/me`.
 - **Log de acesso** (LGPD) de logins e de toda rota autenticada, sem senha nem token.
 - Guichês: listar, ocupar, liberar e cadastrar (um atendente por guichê, com proteção contra disputa simultânea).
@@ -59,11 +79,13 @@ Totem (emissão SP/SG/SE), painel com as 5 últimas chamadas, terminal do atende
 - **Terminal do atendente:** login (JWT), escolha de um guichê livre, "Chamar próxima", "Chamar novamente" (última chamada), "Iniciar", "Encerrar" e "Cliente não compareceu", com a fila por tipo. Ao recarregar a página, retoma a senha ativa do guichê (`GET /atendimentos/atual`). Sessão expirada volta ao login.
 - Testes: 22 testes do front (`npm test`) e o mesmo código do cliente validado contra a API real.
 
-### 🚧 Áudio das chamadas
-Botão "Ativar som das chamadas" no painel: lê o `texto_chamada` da API com a voz do navegador (`speechSynthesis`), só para chamadas novas. Implementado, mas **ainda não testado em um navegador real** (os testes automáticos rodam sem voz).
+### ✅ Áudio das chamadas
+Botão "Ativar som das chamadas" no painel: lê o `texto_chamada` da API com a voz do navegador (`speechSynthesis`), só para chamadas novas. A voz e o idioma dependem do navegador e do sistema, e os testes automáticos não reproduzem som: **ative o som e confira no navegador antes da apresentação**.
 
-### ⏳ Ainda não feito
-Bloqueio temporário após 5 logins errados e definição do prazo de retenção do `log_acesso`. O front ainda não tem telas para o gestor (cadastros e relatórios): isso é feito pela API (Swagger em `/docs`).
+### Limitações conhecidas
+- O front não tem telas para o gestor (cadastros, relatórios e indicadores): isso é feito pela API, no Swagger (`/docs`).
+- Bloqueio temporário após 5 logins errados e definição do prazo de retenção do `log_acesso` não foram implementados.
+- Não há versão publicada na web: o sistema roda localmente, como descrito em [Como executar](#como-executar).
 
 ## Fila, alternância e concorrência
 
